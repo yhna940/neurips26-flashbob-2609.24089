@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# Local runs (Modal results under logs/a100/ and results/ are committed)
+logs/local/
+results/*_local.json
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Kernel Hub build output (uploaded to the Hub, not committed)
+kernel/build/
+kernel/result*

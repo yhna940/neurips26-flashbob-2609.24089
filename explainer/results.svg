@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Table 1 (d = 64), reproduced on an A100</title>
+<desc id="d">Peak GPU memory and time per second-order attention step against sequence length, for PyTorch math, HVP-M, HVP-S, and FlashBoB: measured points and lines, the paper as rings, and out-of-memory marks.</desc>
+<rect width="960" height="470" fill="#EEF1F4"/>
+<text x="40" y="44" font-size="24" font-weight="700" fill="#17202B">Table 1 (d = 64), reproduced on an A100</text>
+<text x="40" y="70" font-size="15" fill="#586473">Batch 4, 12 heads, causal, BF16. Filled dots and lines: our run. Rings: the paper. Both axes are logarithmic.</text>
+<circle cx="46" cy="88" r="5" fill="#B0245C"/>
+<text x="58" y="93" font-size="15" fill="#17202B">PyTorch math</text>
+<circle cx="204" cy="88" r="5" fill="#6A5FB5"/>
+<text x="216" y="93" font-size="15" fill="#17202B">HVP-M</text>
+<circle cx="299" cy="88" r="5" fill="#C07A12"/>
+<text x="311" y="93" font-size="15" fill="#17202B">HVP-S</text>
+<circle cx="394" cy="88" r="5" fill="#00897B"/>
+<text x="406" y="93" font-size="15" fill="#17202B">FlashBoB</text>
+<circle cx="516" cy="88" r="6" fill="none" stroke="#586473" stroke-width="1.5"/>
+<text x="528" y="93" font-size="15" fill="#17202B">paper</text>
+<path d="M600,82 L612,94 M612,82 L600,94" stroke="#586473" stroke-width="2.5"/>
+<text x="620" y="93" font-size="15" fill="#17202B">out of memory</text>
+<text x="100" y="132" font-size="16" font-weight="650" fill="#17202B">Peak GPU memory</text>
+<line x1="100" x2="470" y1="388.0" y2="388.0" stroke="#C9D0D8"/>
+<text x="92" y="393.0" font-size="13" text-anchor="end" fill="#586473">0.1 GB</text>
+<line x1="100" x2="470" y1="308.0" y2="308.0" stroke="#C9D0D8"/>
+<text x="92" y="313.0" font-size="13" text-anchor="end" fill="#586473">1 GB</text>
+<line x1="100" x2="470" y1="228.0" y2="228.0" stroke="#C9D0D8"/>
+<text x="92" y="233.0" font-size="13" text-anchor="end" fill="#586473">10 GB</text>
+<line x1="100" x2="470" y1="148.0" y2="148.0" stroke="#C9D0D8"/>
+<text x="92" y="153.0" font-size="13" text-anchor="end" fill="#586473">100 GB</text>
+<text x="119.5" y="408" font-size="13" text-anchor="middle" fill="#586473">256</text>
+<text x="168.2" y="408" font-size="13" text-anchor="middle" fill="#586473">512</text>
+<text x="216.8" y="408" font-size="13" text-anchor="middle" fill="#586473">1k</text>
+<text x="265.5" y="408" font-size="13" text-anchor="middle" fill="#586473">2k</text>
+<text x="314.2" y="408" font-size="13" text-anchor="middle" fill="#586473">4k</text>
+<text x="362.9" y="408" font-size="13" text-anchor="middle" fill="#586473">8k</text>
+<text x="411.6" y="408" font-size="13" text-anchor="middle" fill="#586473">16k</text>
+<text x="460.3" y="408" font-size="13" text-anchor="middle" fill="#586473">32k</text>
+<text x="285.0" y="430" font-size="13" text-anchor="middle" fill="#586473">sequence length N</text>
+<polyline points="119.5,361.1 168.2,321.8 216.8,278.2 265.5,232.3 314.2,185.3" fill="none" stroke="#B0245C" stroke-width="2"/>
+<circle cx="119.5" cy="362.7" r="6" fill="none" stroke="#B0245C" stroke-width="1.5" opacity="0.8"/>
+<circle cx="168.2" cy="322.8" r="6" fill="none" stroke="#B0245C" stroke-width="1.5" opacity="0.8"/>
+<circle cx="216.8" cy="278.8" r="6" fill="none" stroke="#B0245C" stroke-width="1.5" opacity="0.8"/>
+<circle cx="265.5" cy="232.7" r="6" fill="none" stroke="#B0245C" stroke-width="1.5" opacity="0.8"/>
+<circle cx="314.2" cy="185.5" r="6" fill="none" stroke="#B0245C" stroke-width="1.5" opacity="0.8"/>
+<circle cx="119.5" cy="361.1" r="4" fill="#B0245C" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="168.2" cy="321.8" r="4" fill="#B0245C" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="216.8" cy="278.2" r="4" fill="#B0245C" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="265.5" cy="232.3" r="4" fill="#B0245C" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="314.2" cy="185.3" r="4" fill="#B0245C" stroke="#F7F8FA" stroke-width="1.5"/>
+<path d="M356.9,150 L368.9,162 M368.9,150 L356.9,162" stroke="#B0245C" stroke-width="2.5"/>
+<polyline points="119.5,381.1 168.2,346.7 216.8,305.9 265.5,261.6 314.2,215.5 362.9,169.0" fill="none" stroke="#6A5FB5" stroke-width="2"/>
+<circle cx="119.5" cy="384.3" r="6" fill="none" stroke="#6A5FB5" stroke-width="1.5" opacity="0.8"/>
+<circle cx="168.2" cy="349.0" r="6" fill="none" stroke="#6A5FB5" stroke-width="1.5" opacity="0.8"/>
+<circle cx="216.8" cy="307.3" r="6" fill="none" stroke="#6A5FB5" stroke-width="1.5" opacity="0.8"/>
+<circle cx="265.5" cy="262.4" r="6" fill="none" stroke="#6A5FB5" stroke-width="1.5" opacity="0.8"/>
+<circle cx="314.2" cy="215.9" r="6" fill="none" stroke="#6A5FB5" stroke-width="1.5" opacity="0.8"/>
+<circle cx="362.9" cy="169.0" r="6" fill="none" stroke="#6A5FB5" stroke-width="1.5" opacity="0.8"/>
+<circle cx="119.5" cy="381.1" r="4" fill="#6A5FB5" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="168.2" cy="346.7" r="4" fill="#6A5FB5" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="216.8" cy="305.9" r="4" fill="#6A5FB5" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="265.5" cy="261.6" r="4" fill="#6A5FB5" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="314.2" cy="215.5" r="4" fill="#6A5FB5" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="362.9" cy="169.0" r="4" fill="#6A5FB5" stroke="#F7F8FA" stroke-width="1.5"/>
+<path d="M405.6,150 L417.6,162 M417.6,150 L405.6,162" stroke="#6A5FB5" stroke-width="2.5"/>
+<polyline points="119.5,380.7 168.2,346.4 216.8,305.7 265.5,261.5 314.2,215.4 362.9,169.0" fill="none" stroke="#C07A12" stroke-width="2"/>
+<circle cx="119.5" cy="383.7" r="6" fill="none" stroke="#C07A12" stroke-width="1.5" opacity="0.8"/>
+<circle cx="168.2" cy="348.6" r="6" fill="none" stroke="#C07A12" stroke-width="1.5" opacity="0.8"/>
+<circle cx="216.8" cy="307.1" r="6" fill="none" stroke="#C07A12" stroke-width="1.5" opacity="0.8"/>
+<circle cx="265.5" cy="262.3" r="6" fill="none" stroke="#C07A12" stroke-width="1.5" opacity="0.8"/>
+<circle cx="314.2" cy="215.8" r="6" fill="none" stroke="#C07A12" stroke-width="1.5" opacity="0.8"/>
+<circle cx="362.9" cy="169.0" r="6" fill="none" stroke="#C07A12" stroke-width="1.5" opacity="0.8"/>
+<circle cx="119.5" cy="380.7" r="4" fill="#C07A12" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="168.2" cy="346.4" r="4" fill="#C07A12" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="216.8" cy="305.7" r="4" fill="#C07A12" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="265.5" cy="261.5" r="4" fill="#C07A12" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="314.2" cy="215.4" r="4" fill="#C07A12" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="362.9" cy="169.0" r="4" fill="#C07A12" stroke="#F7F8FA" stroke-width="1.5"/>
+<path d="M405.6,150 L417.6,162 M417.6,150 L405.6,162" stroke="#C07A12" stroke-width="2.5"/>
+<polyline points="119.5,393.9 168.2,373.5 216.8,351.5 265.5,328.4 314.2,304.8 362.9,305.3 411.6,281.2 460.3,257.1" fill="none" stroke="#00897B" stroke-width="2"/>
+<circle cx="119.5" cy="390.6" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="168.2" cy="370.2" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="216.8" cy="348.1" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="265.5" cy="324.9" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="314.2" cy="301.3" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="362.9" cy="290.3" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="411.6" cy="266.6" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="460.3" cy="242.5" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="119.5" cy="393.9" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="168.2" cy="373.5" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="216.8" cy="351.5" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="265.5" cy="328.4" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="314.2" cy="304.8" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="362.9" cy="305.3" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="411.6" cy="281.2" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="460.3" cy="257.1" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<text x="560" y="132" font-size="16" font-weight="650" fill="#17202B">Time per step</text>
+<line x1="560" x2="930" y1="388.0" y2="388.0" stroke="#C9D0D8"/>
+<text x="552" y="393.0" font-size="13" text-anchor="end" fill="#586473">1 ms</text>
+<line x1="560" x2="930" y1="308.0" y2="308.0" stroke="#C9D0D8"/>
+<text x="552" y="313.0" font-size="13" text-anchor="end" fill="#586473">10 ms</text>
+<line x1="560" x2="930" y1="228.0" y2="228.0" stroke="#C9D0D8"/>
+<text x="552" y="233.0" font-size="13" text-anchor="end" fill="#586473">100 ms</text>
+<line x1="560" x2="930" y1="148.0" y2="148.0" stroke="#C9D0D8"/>
+<text x="552" y="153.0" font-size="13" text-anchor="end" fill="#586473">1000 ms</text>
+<text x="579.5" y="408" font-size="13" text-anchor="middle" fill="#586473">256</text>
+<text x="628.2" y="408" font-size="13" text-anchor="middle" fill="#586473">512</text>
+<text x="676.8" y="408" font-size="13" text-anchor="middle" fill="#586473">1k</text>
+<text x="725.5" y="408" font-size="13" text-anchor="middle" fill="#586473">2k</text>
+<text x="774.2" y="408" font-size="13" text-anchor="middle" fill="#586473">4k</text>
+<text x="822.9" y="408" font-size="13" text-anchor="middle" fill="#586473">8k</text>
+<text x="871.6" y="408" font-size="13" text-anchor="middle" fill="#586473">16k</text>
+<text x="920.3" y="408" font-size="13" text-anchor="middle" fill="#586473">32k</text>
+<text x="745.0" y="430" font-size="13" text-anchor="middle" fill="#586473">sequence length N</text>
+<polyline points="579.5,362.3 628.2,332.8 676.8,288.4 725.5,241.1 774.2,194.1" fill="none" stroke="#B0245C" stroke-width="2"/>
+<circle cx="579.5" cy="367.2" r="6" fill="none" stroke="#B0245C" stroke-width="1.5" opacity="0.8"/>
+<circle cx="628.2" cy="332.4" r="6" fill="none" stroke="#B0245C" stroke-width="1.5" opacity="0.8"/>
+<circle cx="676.8" cy="288.2" r="6" fill="none" stroke="#B0245C" stroke-width="1.5" opacity="0.8"/>
+<circle cx="725.5" cy="241.0" r="6" fill="none" stroke="#B0245C" stroke-width="1.5" opacity="0.8"/>
+<circle cx="774.2" cy="194.1" r="6" fill="none" stroke="#B0245C" stroke-width="1.5" opacity="0.8"/>
+<circle cx="579.5" cy="362.3" r="4" fill="#B0245C" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="628.2" cy="332.8" r="4" fill="#B0245C" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="676.8" cy="288.4" r="4" fill="#B0245C" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="725.5" cy="241.1" r="4" fill="#B0245C" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="774.2" cy="194.1" r="4" fill="#B0245C" stroke="#F7F8FA" stroke-width="1.5"/>
+<path d="M816.9,150 L828.9,162 M828.9,150 L816.9,162" stroke="#B0245C" stroke-width="2.5"/>
+<polyline points="579.5,366.7 628.2,356.0 676.8,318.9 725.5,272.7 774.2,223.5 822.9,174.4" fill="none" stroke="#6A5FB5" stroke-width="2"/>
+<circle cx="579.5" cy="372.1" r="6" fill="none" stroke="#6A5FB5" stroke-width="1.5" opacity="0.8"/>
+<circle cx="628.2" cy="358.9" r="6" fill="none" stroke="#6A5FB5" stroke-width="1.5" opacity="0.8"/>
+<circle cx="676.8" cy="318.5" r="6" fill="none" stroke="#6A5FB5" stroke-width="1.5" opacity="0.8"/>
+<circle cx="725.5" cy="271.8" r="6" fill="none" stroke="#6A5FB5" stroke-width="1.5" opacity="0.8"/>
+<circle cx="774.2" cy="223.2" r="6" fill="none" stroke="#6A5FB5" stroke-width="1.5" opacity="0.8"/>
+<circle cx="822.9" cy="174.3" r="6" fill="none" stroke="#6A5FB5" stroke-width="1.5" opacity="0.8"/>
+<circle cx="579.5" cy="366.7" r="4" fill="#6A5FB5" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="628.2" cy="356.0" r="4" fill="#6A5FB5" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="676.8" cy="318.9" r="4" fill="#6A5FB5" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="725.5" cy="272.7" r="4" fill="#6A5FB5" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="774.2" cy="223.5" r="4" fill="#6A5FB5" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="822.9" cy="174.4" r="4" fill="#6A5FB5" stroke="#F7F8FA" stroke-width="1.5"/>
+<path d="M865.6,150 L877.6,162 M877.6,150 L865.6,162" stroke="#6A5FB5" stroke-width="2.5"/>
+<polyline points="579.5,362.9 628.2,356.1 676.8,323.6 725.5,280.0 774.2,232.4 822.9,183.9" fill="none" stroke="#C07A12" stroke-width="2"/>
+<circle cx="579.5" cy="370.4" r="6" fill="none" stroke="#C07A12" stroke-width="1.5" opacity="0.8"/>
+<circle cx="628.2" cy="358.6" r="6" fill="none" stroke="#C07A12" stroke-width="1.5" opacity="0.8"/>
+<circle cx="676.8" cy="323.5" r="6" fill="none" stroke="#C07A12" stroke-width="1.5" opacity="0.8"/>
+<circle cx="725.5" cy="279.5" r="6" fill="none" stroke="#C07A12" stroke-width="1.5" opacity="0.8"/>
+<circle cx="774.2" cy="232.0" r="6" fill="none" stroke="#C07A12" stroke-width="1.5" opacity="0.8"/>
+<circle cx="822.9" cy="183.8" r="6" fill="none" stroke="#C07A12" stroke-width="1.5" opacity="0.8"/>
+<circle cx="579.5" cy="362.9" r="4" fill="#C07A12" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="628.2" cy="356.1" r="4" fill="#C07A12" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="676.8" cy="323.6" r="4" fill="#C07A12" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="725.5" cy="280.0" r="4" fill="#C07A12" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="774.2" cy="232.4" r="4" fill="#C07A12" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="822.9" cy="183.9" r="4" fill="#C07A12" stroke="#F7F8FA" stroke-width="1.5"/>
+<path d="M865.6,150 L877.6,162 M877.6,150 L865.6,162" stroke="#C07A12" stroke-width="2.5"/>
+<polyline points="579.5,384.6 628.2,385.0 676.8,370.5 725.5,346.0 774.2,304.7 822.9,259.6 871.6,212.9 920.3,165.5" fill="none" stroke="#00897B" stroke-width="2"/>
+<circle cx="579.5" cy="390.1" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="628.2" cy="379.2" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="676.8" cy="355.2" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="725.5" cy="317.9" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="774.2" cy="275.1" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="822.9" cy="229.7" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="871.6" cy="182.9" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="920.3" cy="135.1" r="6" fill="none" stroke="#00897B" stroke-width="1.5" opacity="0.8"/>
+<circle cx="579.5" cy="384.6" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="628.2" cy="385.0" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="676.8" cy="370.5" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="725.5" cy="346.0" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="774.2" cy="304.7" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="822.9" cy="259.6" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="871.6" cy="212.9" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<circle cx="920.3" cy="165.5" r="4" fill="#00897B" stroke="#F7F8FA" stroke-width="1.5"/>
+<text x="40" y="456" font-size="13" fill="#586473">GB here is GiB (MiB / 1024), as in the paper. Source: results/nvidia_a100_sxm4_80gb.json; see REPORT.md.</text>
+</svg>

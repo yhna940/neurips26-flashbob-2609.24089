@@ -1,0 +1,22 @@
+[project]
+name = "flashbob-2609-24089"
+version = "0.1.0"
+description = "Reproduction of FlashBoB Table 1 (arXiv 2609.24089)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "modal",
+  "torch==2.9.1",
+  "transformers>=5.5,<5.6",
+  "triton>=3.4,<3.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

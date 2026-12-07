@@ -1,0 +1,20 @@
+=== stack torch2.9.1 (python) ===
+RUN n2048-bob check=True timeout=2703s
+DONE n2048-bob status=ok ms=3.4242560863494873 peak=569.0009765625
+RUN n4096-bob check=True timeout=2712s
+DONE n4096-bob status=ok ms=11.646976470947266 peak=1121.7509765625
+RUN n8192-bob check=False timeout=2747s
+DONE n8192-bob status=ok ms=43.077632904052734 peak=1107.0009765625
+RUN n16384-bob check=False timeout=2882s
+DONE n16384-bob status=ok ms=165.56031799316406 peak=2214.0009765625
+wrote /root/repro/results/nvidia_a100_80gb_pcie.json
+=== stack torch2.11.0 (/opt/paper-stack/bin/python) ===
+RUN n2048-bob check=True timeout=2703s
+DONE n2048-bob status=ok ms=3.329024076461792 peak=569.0009765625
+RUN n4096-bob check=True timeout=2712s
+DONE n4096-bob status=ok ms=11.302911758422852 peak=1121.7509765625
+RUN n8192-bob check=False timeout=2747s
+DONE n8192-bob status=ok ms=41.90412902832031 peak=1107.0009765625
+RUN n16384-bob check=False timeout=2882s
+DONE n16384-bob status=ok ms=163.5215301513672 peak=2214.0009765625
+wrote /root/repro/results/nvidia_a100_80gb_pcie.json

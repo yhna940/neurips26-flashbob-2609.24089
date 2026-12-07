@@ -1,0 +1,12 @@
+[general]
+name = "flashbob"
+license = "BSD-3-Clause"
+backends = ["cuda"]
+version = 1
+edition = 6
+upstream = "https://github.com/MingruiLiu-ML-Lab/FlashBoB"
+
+[general.hub]
+repo-id = "yhna/flashbob"
+
+[torch-noarch]

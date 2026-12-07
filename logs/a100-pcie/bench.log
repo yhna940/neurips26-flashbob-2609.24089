@@ -1,0 +1,7 @@
+SKIP n=65536 math-sdpa: Table 10 reports OOM at a shorter length
+SKIP n=65536 math-bf16: Table 10 reports OOM at a shorter length
+SKIP n=65536 hvp-m: Table 10 reports OOM at a shorter length
+SKIP n=65536 hvp-s: Table 10 reports OOM at a shorter length
+RUN n65536-bob check=False timeout=5621s
+DONE n65536-bob status=ok ms=2657.155029296875 peak=8856.0009765625
+wrote /root/repro/results/nvidia_a100_80gb_pcie.json

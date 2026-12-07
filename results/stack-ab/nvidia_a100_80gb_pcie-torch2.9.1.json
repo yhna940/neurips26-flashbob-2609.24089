@@ -1,0 +1,129 @@
+{
+  "paper": {
+    "arxiv": "2609.24089",
+    "table": "Table 1 left panel; Appendix K Table 10",
+    "hardware": "NVIDIA A100 80GB",
+    "shape": {
+      "batch": 4,
+      "heads": 12,
+      "head_dim": 64,
+      "causal": true,
+      "dtype": "bf16"
+    },
+    "protocol": "25 warmup + 100 CUDA-event iterations, median; torch.cuda.max_memory_allocated",
+    "software": "PyTorch 2.11.0.dev20260123+cu126, Triton 3.6.0 (Appendix B, Table 7)"
+  },
+  "env": {
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "device_mib": 81920.0,
+    "driver": "620.70.06",
+    "python": "3.12.15",
+    "torch": "2.9.1+cu130",
+    "triton": "3.5.1",
+    "cuda_torch": "13.0",
+    "flashbob_commit": "9f54dac36cc85e873f52a027421509fb1f324944"
+  },
+  "setting": {
+    "warmup": 25,
+    "iters": 100
+  },
+  "rows": [
+    {
+      "N": 2048,
+      "backend": "bob",
+      "check": true,
+      "log": "n2048-bob.log",
+      "paper_ms": 7.53,
+      "paper_peak_mib": 630,
+      "paper_status": "ok",
+      "status": "ok",
+      "error": null,
+      "ms": 3.4242560863494873,
+      "ms_p20": 3.4068479537963867,
+      "ms_p80": 3.451904058456421,
+      "peak_mib": 569.0009765625,
+      "errors": {
+        "out_max_abs": 0.015625,
+        "out_l2_rel": 0.004211174324154854,
+        "dQ_max_abs": 0.015625,
+        "dQ_l2_rel": 0.0053166612051427364,
+        "dK_max_abs": 0.0185546875,
+        "dK_l2_rel": 0.005314965732395649,
+        "dV_max_abs": 0.015625,
+        "dV_l2_rel": 0.004250560887157917,
+        "Qbar_max_abs": 0.0703125,
+        "Qbar_l2_rel": 0.006517502944916487,
+        "Kbar_max_abs": 0.0625,
+        "Kbar_l2_rel": 0.006458290386945009,
+        "Vbar_max_abs": 0.03125,
+        "Vbar_l2_rel": 0.005567940883338451,
+        "dObar_max_abs": 0.046875,
+        "dObar_l2_rel": 0.005472103133797646
+      }
+    },
+    {
+      "N": 4096,
+      "backend": "bob",
+      "check": true,
+      "log": "n4096-bob.log",
+      "paper_ms": 25.8,
+      "paper_peak_mib": 1243,
+      "paper_status": "ok",
+      "status": "ok",
+      "error": null,
+      "ms": 11.646976470947266,
+      "ms_p20": 11.613183975219727,
+      "ms_p80": 11.73094367980957,
+      "peak_mib": 1121.7509765625,
+      "errors": {
+        "out_max_abs": 0.015625,
+        "out_l2_rel": 0.004250617232173681,
+        "dQ_max_abs": 0.015625,
+        "dQ_l2_rel": 0.005380230024456978,
+        "dK_max_abs": 0.03125,
+        "dK_l2_rel": 0.005389620549976826,
+        "dV_max_abs": 0.03125,
+        "dV_l2_rel": 0.004304549656808376,
+        "Qbar_max_abs": 0.0390625,
+        "Qbar_l2_rel": 0.0065726060420274734,
+        "Kbar_max_abs": 0.0625,
+        "Kbar_l2_rel": 0.0065055652521550655,
+        "Vbar_max_abs": 0.03125,
+        "Vbar_l2_rel": 0.005690983030945063,
+        "dObar_max_abs": 0.03125,
+        "dObar_l2_rel": 0.005559740122407675
+      }
+    },
+    {
+      "N": 8192,
+      "backend": "bob",
+      "check": false,
+      "log": "n8192-bob.log",
+      "paper_ms": 95.11,
+      "paper_peak_mib": 1702,
+      "paper_status": "ok",
+      "status": "ok",
+      "error": null,
+      "ms": 43.077632904052734,
+      "ms_p20": 42.93222427368164,
+      "ms_p80": 43.251712799072266,
+      "peak_mib": 1107.0009765625
+    },
+    {
+      "N": 16384,
+      "backend": "bob",
+      "check": false,
+      "log": "n16384-bob.log",
+      "paper_ms": 365.73,
+      "paper_peak_mib": 3372,
+      "paper_status": "ok",
+      "status": "ok",
+      "error": null,
+      "ms": 165.56031799316406,
+      "ms_p20": 165.1025848388672,
+      "ms_p80": 166.3303680419922,
+      "peak_mib": 2214.0009765625
+    }
+  ],
+  "skipped": []
+}

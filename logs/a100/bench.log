@@ -1,0 +1,75 @@
+RUN n256-math-sdpa check=True timeout=180s
+DONE n256-math-sdpa status=ok ms=2.0940799713134766 peak=221.84375
+RUN n256-math-bf16 check=True timeout=180s
+DONE n256-math-bf16 status=ok ms=1.7408000230789185 peak=137.359375
+RUN n256-hvp-m check=True timeout=180s
+DONE n256-hvp-m status=ok ms=1.844223976135254 peak=124.9453125
+RUN n256-hvp-s check=True timeout=180s
+DONE n256-hvp-s status=ok ms=2.0582399368286133 peak=126.4921875
+RUN n256-bob check=True timeout=2700s
+DONE n256-bob status=ok ms=1.1018240451812744 peak=86.3447265625
+RUN n512-math-sdpa check=True timeout=182s
+DONE n512-math-sdpa status=ok ms=4.90393590927124 peak=689.3125
+RUN n512-math-bf16 check=True timeout=182s
+DONE n512-math-bf16 status=ok ms=2.470911979675293 peak=389.46875
+RUN n512-hvp-m check=True timeout=181s
+DONE n512-hvp-m status=ok ms=2.514944076538086 peak=335.765625
+RUN n512-hvp-s check=True timeout=181s
+DONE n512-hvp-s status=ok ms=2.50163197517395 peak=338.859375
+RUN n512-bob check=True timeout=2700s
+DONE n512-bob status=ok ms=1.0885119438171387 peak=155.3134765625
+RUN n1024-math-sdpa check=True timeout=188s
+DONE n1024-math-sdpa status=ok ms=17.58515167236328 peak=2416.625
+RUN n1024-math-bf16 check=True timeout=188s
+DONE n1024-math-bf16 status=ok ms=7.151616096496582 peak=1289.4375
+RUN n1024-hvp-m check=True timeout=183s
+DONE n1024-hvp-m status=ok ms=7.313407897949219 peak=1086.53125
+RUN n1024-hvp-s check=True timeout=183s
+DONE n1024-hvp-s status=ok ms=6.390783786773682 peak=1092.71875
+RUN n1024-bob check=True timeout=2701s
+DONE n1024-bob status=ok ms=1.6558079719543457 peak=292.6259765625
+RUN n2048-math-sdpa check=True timeout=214s
+DONE n2048-math-sdpa status=ok ms=68.55270385742188 peak=9041.0
+RUN n2048-math-bf16 check=True timeout=214s
+DONE n2048-math-bf16 status=ok ms=26.72332763671875 peak=4676.625
+RUN n2048-hvp-m check=True timeout=194s
+DONE n2048-hvp-m status=ok ms=27.585535049438477 peak=3888.8125
+RUN n2048-hvp-s check=True timeout=191s
+DONE n2048-hvp-s status=ok ms=22.363136291503906 peak=3901.1875
+RUN n2048-bob check=True timeout=2703s
+DONE n2048-bob status=ok ms=3.3505280017852783 peak=569.0009765625
+RUN n4096-math-sdpa check=True timeout=312s
+DONE n4096-math-sdpa status=ok ms=265.5856628417969 peak=34961.75
+RUN n4096-math-bf16 check=True timeout=312s
+DONE n4096-math-bf16 status=ok ms=107.28345489501953 peak=17793.0
+RUN n4096-hvp-m check=True timeout=237s
+DONE n4096-hvp-m status=ok ms=113.78688049316406 peak=14689.375
+RUN n4096-hvp-s check=True timeout=224s
+DONE n4096-hvp-s status=ok ms=88.1971206665039 peak=14714.125
+RUN n4096-bob check=True timeout=2712s
+DONE n4096-bob status=ok ms=11.011072158813477 peak=1121.7509765625
+RUN n8192-math-sdpa check=False timeout=180s
+DONE n8192-math-sdpa status=oom ms=None peak=None
+RUN n8192-math-bf16 check=False timeout=180s
+DONE n8192-math-bf16 status=ok ms=437.1179504394531 peak=68289.75
+RUN n8192-hvp-m check=False timeout=414s
+DONE n8192-hvp-m status=ok ms=468.1031799316406 peak=55970.5
+RUN n8192-hvp-s check=False timeout=358s
+DONE n8192-hvp-s status=ok ms=355.4775085449219 peak=56011.875
+RUN n8192-bob check=False timeout=2747s
+DONE n8192-bob status=ok ms=40.29644775390625 peak=1107.0009765625
+SKIP n=16384 math-sdpa: Table 10 reports OOM at a shorter length
+SKIP n=16384 math-bf16: Table 10 reports OOM at a shorter length
+RUN n16384-hvp-m check=False timeout=180s
+DONE n16384-hvp-m status=oom ms=None peak=None
+RUN n16384-hvp-s check=False timeout=180s
+DONE n16384-hvp-s status=oom ms=None peak=None
+RUN n16384-bob check=False timeout=2882s
+DONE n16384-bob status=ok ms=154.56256103515625 peak=2214.0009765625
+SKIP n=32768 math-sdpa: Table 10 reports OOM at a shorter length
+SKIP n=32768 math-bf16: Table 10 reports OOM at a shorter length
+SKIP n=32768 hvp-m: Table 10 reports OOM at a shorter length
+SKIP n=32768 hvp-s: Table 10 reports OOM at a shorter length
+RUN n32768-bob check=False timeout=3424s
+DONE n32768-bob status=ok ms=604.0596313476562 peak=4428.0009765625
+wrote /root/repro/results/nvidia_a100_sxm4_80gb.json

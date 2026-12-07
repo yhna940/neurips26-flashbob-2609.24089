@@ -1,0 +1,4 @@
+square      hvp-manual B=4 H=12/12 M=16384 N=16384 D=64 oom
+
+/root/repro/third_party/FlashBoB/benchmarks/baselines/hvp_baselines/hvp_manual.py:19: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:270.)
+  scores = (q @ k.transpose(-2, -1)) * scale
