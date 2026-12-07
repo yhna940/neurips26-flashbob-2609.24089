@@ -14,30 +14,12 @@ the video to hero.gif.
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
 from manim import (DOWN, LEFT, RIGHT, UP, Create, DashedLine, FadeIn, FadeOut, LaggedStartMap, Line,
-                   Rectangle, Scene, Square, Text, Transform, VGroup, Write)
+                   Rectangle, Scene, Square, Transform, VGroup, Write)
 
-BG = "#1c1c1c"
-TEAL = "#14b8a6"     # FlashBoB
-YELLOW = "#fbbf24"   # PyTorch math
+from mstyle import BG, FLASHBOB as TEAL, MATHSDPA as YELLOW, GRAY, LABEL, load, txt
+
 RED = "#ef4444"      # out of memory
-GRAY = "#9ca3af"
-LABEL = "#e5e5e5"
-FONT = "DejaVu Sans"
-
-HERE = Path(__file__).resolve().parent
-
-
-def load() -> dict:
-    text = (HERE / "data.js").read_text(encoding="utf-8")
-    return json.loads(text[text.index("{"): text.rindex("}") + 1])
-
-
-def txt(s: str, size: float = 24, color: str = LABEL, weight: str = "NORMAL") -> Text:
-    return Text(s, font=FONT, font_size=size, color=color, weight=weight)
 
 
 def tri_grid(n: int, cell: float, color: str) -> VGroup:

@@ -96,15 +96,14 @@
     <p>The two passes follow from this. Pass 1 sweeps across each row of tiles and sums up α<sub>i</sub> and E<sub>i</sub>, writing the row-side outputs (the gradients for Q and dO) along the way. Pass 2 sweeps down each column, rebuilds the tiles once more, and uses α and E to finish the column-side outputs (the gradients for K and V). Between the passes FlashBoB keeps 2N numbers per head instead of N&thinsp;×&thinsp;N.</p>
   </section>
 
-  <figure class="mech wide" aria-labelledby="mech-cap">
-    <div class="seg" role="group" aria-label="Method">
-      <button type="button" class="btn seg-btn" aria-pressed="true" data-mode="math">PyTorch math</button>
-      <button type="button" class="btn seg-btn" aria-pressed="false" data-mode="bob">FlashBoB</button>
-      <button type="button" class="btn" id="mech-play">Play</button>
-    </div>
-    <div class="mech-scroll"><svg id="mech" viewBox="0 0 760 300" role="img" aria-labelledby="mech-cap"></svg></div>
-    <p class="mech-step" id="mech-step" aria-live="polite">Press Play to step through one second-order attention step.</p>
-    <figcaption id="mech-cap">The grid is the causal N&thinsp;×&thinsp;N attention matrix split into tiles; rows are query blocks, columns are key blocks. Filled tiles are held in GPU memory. The small boxes are what FlashBoB writes: α and E plus the Q and dO gradients for each row in pass 1, the K and V gradients for each column in pass 2. The counter on the right is what stays in memory after the step.</figcaption>
+  <figure class="video wide" aria-labelledby="two-cap">
+    <video class="clip" src="media/TwoNumbers.mp4" poster="media/TwoNumbers.png" muted loop playsinline controls preload="metadata" aria-describedby="two-cap"></video>
+    <figcaption id="two-cap">One sample row of six entries, with the arithmetic done on these values. Each bar is one entry of the row; lines into a box are a sum over the whole row. In the first backward the row meets only in D; in the second, only in α and E.</figcaption>
+  </figure>
+
+  <figure class="video wide" aria-labelledby="mech-cap">
+    <video class="clip" src="media/Mech.mp4" poster="media/Mech.png" muted loop playsinline controls preload="metadata" aria-describedby="mech-cap"></video>
+    <figcaption id="mech-cap">The causal N&thinsp;×&thinsp;N attention matrix split into tiles; rows are query blocks, columns are key blocks. PyTorch math builds every tile and keeps it. FlashBoB rebuilds one tile at a time on chip: pass 1 sweeps each row into α and E and the Q and dO gradients, pass 2 sweeps each column into the K and V gradients (<code>row_pass_body</code> and <code>col_pass_body</code> in the authors’ <code>kernels/common.py</code>). The bar on the right is what stays in memory.</figcaption>
   </figure>
 
   <section class="prose" aria-labelledby="found">

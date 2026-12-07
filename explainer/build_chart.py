@@ -19,10 +19,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "results.svg"
 
-# The explainer's palette (style.css); validated as a categorical set on #F7F8FA.
-METHODS = [("math-sdpa", "PyTorch math", "#B0245C"), ("hvp-m", "HVP-M", "#6A5FB5"),
-           ("hvp-s", "HVP-S", "#C07A12"), ("bob", "FlashBoB", "#00897B")]
-INK, GRAPHITE, RULE, PAPER = "#17202B", "#586473", "#C9D0D8", "#F7F8FA"
+# The explainer's palette (style.css), validated as a categorical set on the dark #1c1c1c surface.
+METHODS = [("math-sdpa", "PyTorch math", "#d97706"), ("hvp-m", "HVP-M", "#8b5cf6"),
+           ("hvp-s", "HVP-S", "#ec4899"), ("bob", "FlashBoB", "#0d9488")]
+INK, GRAPHITE, RULE, PAPER = "#ececec", "#a3a3a3", "#404040", "#1c1c1c"
 FONT = "-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 
@@ -77,7 +77,7 @@ def main() -> int:
          '<title id="t">Table 1 (d = 64), reproduced on an A100</title>',
          '<desc id="d">Peak GPU memory and time per second-order attention step against sequence length, for PyTorch '
          'math, HVP-M, HVP-S, and FlashBoB: measured points and lines, the paper as rings, and out-of-memory marks.</desc>',
-         f'<rect width="{W}" height="{H}" fill="#EEF1F4"/>',
+         f'<rect width="{W}" height="{H}" fill="#1c1c1c"/>',
          f'<text x="40" y="44" font-size="24" font-weight="700" fill="{INK}">Table 1 (d = 64), reproduced on an A100</text>',
          f'<text x="40" y="70" font-size="15" fill="{GRAPHITE}">Batch 4, 12 heads, causal, BF16. Filled dots and lines: '
          'our run. Rings: the paper. Both axes are logarithmic.</text>']

@@ -1,5 +1,14 @@
 # Explainer design notes
 
+## Revision, 2026-12-07: dark theme and Manim figures
+
+At the author's request the page moved to a 3Blue1Brown-style dark look, and the explanatory figures became Manim videos:
+
+- Surface `#1c1c1c`, panels `#262626`, ink `#ececec`, graphite `#a3a3a3`, rules `#404040`.
+- Methods: math `#d97706`, hvp-m `#8b5cf6`, hvp-s `#ec4899`, flashbob `#0d9488`. `validate_palette.py --mode dark --surface #1c1c1c --pairs all` passes; the flashbob/hvp-s pair is a CVD WARN (ΔE 6.9), legal because every series is labelled.
+- The mechanism animation and a new "why two numbers" figure are Manim scenes (`figures.py`), rendered to `media/` and shown as muted looping videos with controls. They play only while on screen, and never on their own under reduced motion. The hero squares and the charts stay interactive SVG, recoloured.
+- This supersedes the token values below and the decision to keep the light grey background.
+
 ## Brief
 
 - **Subject**: exact second derivatives through softmax attention, and the GPU memory wall that the naive method hits.

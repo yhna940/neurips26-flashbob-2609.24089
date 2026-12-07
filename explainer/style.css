@@ -1,15 +1,15 @@
 :root {
-  color-scheme: light;
-  --plate: #EEF1F4;
-  --paper: #F7F8FA;
-  --ink: #17202B;
-  --graphite: #586473;
-  --rule: #C9D0D8;
-  --matrix: #B0245C;
-  --flashbob: #00897B;
-  --hvp-m: #6A5FB5;
-  --hvp-s: #C07A12;
-  --focus: #1F5FD1;
+  color-scheme: dark;
+  --plate: #1c1c1c;
+  --paper: #262626;
+  --ink: #ececec;
+  --graphite: #a3a3a3;
+  --rule: #404040;
+  --matrix: #d97706;
+  --flashbob: #0d9488;
+  --hvp-m: #8b5cf6;
+  --hvp-s: #ec4899;
+  --focus: #fde047;
   --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -59,7 +59,7 @@ h1 {
   margin: 0 0 1.5rem;
   text-wrap: balance;
 }
-.lede { font-size: 1.3125rem; line-height: 1.55; max-width: var(--col); margin: 0; color: #2A3440; }
+.lede { font-size: 1.3125rem; line-height: 1.55; max-width: var(--col); margin: 0; color: #d4d4d4; }
 
 /* Prose sections */
 .prose { max-width: var(--col); margin: 4.5rem 0 0; }
@@ -69,16 +69,17 @@ h1 {
   margin: 0 0 1rem;
 }
 .prose p { margin: 0 0 1.1rem; }
-.prose code, figcaption code { font: 400 0.84em var(--mono); background: #E1E6EC; padding: 0.08em 0.3em; border-radius: 3px; }
+.prose code, figcaption code { font: 400 0.84em var(--mono); background: #333333; padding: 0.08em 0.3em; border-radius: 3px; }
 .num { font-family: var(--sans); }
 .chain { padding-left: 1.4rem; margin: 0 0 1.25rem; }
 .chain li { margin-bottom: 0.35rem; padding-left: 0.25rem; }
 .chain li::marker { font: 600 1rem var(--sans); color: var(--graphite); }
-.fine { font-size: 1.0625rem; color: #2A3440; }
+.fine { font-size: 1.0625rem; color: #c4c4c4; }
 
 pre {
-  background: var(--ink);
-  color: #E6EBF0;
+  background: #111111;
+  color: #e6ebf0;
+  border: 1px solid var(--rule);
   padding: 1.25rem 1.4rem;
   border-radius: 6px;
   overflow-x: auto;
@@ -140,18 +141,12 @@ figcaption {
 .scrub input[type="range"] { flex: 1 1 16rem; accent-color: var(--ink); min-height: 2rem; }
 
 /* Mechanism */
-.seg { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-.seg #mech-play { margin-left: 0.75rem; }
-#mech { display: block; width: 100%; max-width: 52rem; min-width: 40rem; height: auto; background: var(--paper); border-radius: 6px; }
-.mech-step { font: 500 1.0625rem/1.5 var(--sans); margin: 1rem 0 0; min-height: 3em; max-width: var(--col); }
-#mech text { font-family: var(--sans); }
 
 /* Charts */
 .legend { list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font: 500 0.9375rem var(--sans); }
 .legend li { display: flex; align-items: center; gap: 0.5rem; }
 .plot { overflow-x: auto; }
 .plot svg { display: block; width: 100%; height: auto; max-width: 52rem; min-width: 40rem; }
-.mech-scroll { overflow-x: auto; }
 .nowrap { white-space: nowrap; }
 .plot text { font-family: var(--sans); fill: var(--graphite); }
 .plot .axis { stroke: var(--rule); stroke-width: 1; }
@@ -189,3 +184,7 @@ thead th { font-weight: 600; color: var(--graphite); }
 .terms { padding-left: 1.2rem; margin: 0 0 1.1rem; }
 .terms li { margin-bottom: 0.7rem; }
 .over { text-decoration: overline; text-decoration-thickness: 0.06em; }
+
+/* Manim clips */
+.video video { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--plate); border: 1px solid var(--rule); }
+.video figcaption { margin-top: 0.75rem; }

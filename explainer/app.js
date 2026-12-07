@@ -133,141 +133,16 @@
   if (reduce) setHero(lengths.indexOf(4096), false);
   else playTour();
 
-  // ------------------------------------------------------- mechanism
-  const mech = document.getElementById("mech");
-  const stepText = document.getElementById("mech-step");
-  const B = 8, T = 28, GX = 44, GY = 40;
-  const tiles = [];
-  el("text", { x: GX, y: GY - 12, "font-size": 13, fill: "var(--graphite)" }, mech).textContent = "Key blocks";
-  const ql = el("text", { x: GX - 14, y: GY + (B * T) / 2, "font-size": 13, fill: "var(--graphite)", "text-anchor": "middle",
-    transform: `rotate(-90 ${GX - 14} ${GY + (B * T) / 2})` }, mech);
-  ql.textContent = "Query blocks";
-  for (let r = 0; r < B; r += 1) {
-    for (let c = 0; c <= r; c += 1) {
-      const t = el("rect", { x: GX + c * T + 1, y: GY + r * T + 1, width: T - 2, height: T - 2, rx: 3,
-        fill: "var(--paper)", stroke: "var(--rule)", "stroke-width": 1 }, mech);
-      tiles.push({ r, c, node: t });
-    }
+  // ------------------------------------------------------------ videos
+  // The Manim clips play only while on screen, and never on their own for
+  // readers who ask for reduced motion (the controls still work).
+  const clips = document.querySelectorAll("video.clip");
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause();
+    }), { threshold: 0.5 });
+    clips.forEach((v) => io.observe(v));
   }
-  // Row scalars column.
-  const SX = GX + B * T + 14;
-  const scal = [];
-  el("text", { x: SX - 2, y: GY - 12, "font-size": 13, fill: "var(--graphite)" }, mech).textContent = "α, E";
-  for (let r = 0; r < B; r += 1) {
-    scal.push([0, 1].map((j) => el("rect", { x: SX + j * 12, y: GY + r * T + 8, width: 10, height: 12, rx: 2,
-      fill: "var(--paper)", stroke: "var(--rule)" }, mech)));
-  }
-  // Row-side gradients (Q, dO), written at the end of each row in pass 1.
-  const OX = SX + 44;
-  const outs = [];
-  el("text", { x: OX - 2, y: GY - 12, "font-size": 13, fill: "var(--graphite)" }, mech).textContent = "Q, dO grads";
-  for (let r = 0; r < B; r += 1) {
-    outs.push(el("rect", { x: OX, y: GY + r * T + 8, width: 40, height: 12, rx: 2, fill: "var(--paper)", stroke: "var(--rule)" }, mech));
-  }
-  // Column-side gradients (K, V), written at the end of each column in pass 2.
-  const KY = GY + B * T + 8;
-  const colOuts = [];
-  for (let c = 0; c < B; c += 1) {
-    colOuts.push(el("rect", { x: GX + c * T + 8, y: KY, width: 12, height: 12, rx: 2, fill: "var(--paper)", stroke: "var(--rule)" }, mech));
-  }
-  el("text", { x: SX - 2, y: KY + 11, "font-size": 13, fill: "var(--graphite)" }, mech).textContent = "K, V grads";
-  // On-chip box.
-  const CX = 440, CY = 40;
-  el("rect", { x: CX, y: CY, width: 92, height: 92, rx: 6, fill: "none", stroke: "var(--ink)", "stroke-width": 1 }, mech);
-  el("text", { x: CX, y: CY - 12, "font-size": 13, fill: "var(--graphite)" }, mech).textContent = "On-chip SRAM";
-  const chipTile = el("rect", { x: CX + 32, y: CY + 32, width: T, height: T, rx: 3, fill: "var(--flashbob)", opacity: 0 }, mech);
-  // Memory meter.
-  const MX = 572, MY = 40, MH = 224;
-  el("text", { x: MX, y: MY - 12, "font-size": 13, fill: "var(--graphite)" }, mech).textContent = "Kept in GPU memory";
-  el("rect", { x: MX, y: MY, width: 36, height: MH, rx: 4, fill: "none", stroke: "var(--ink)", "stroke-width": 1 }, mech);
-  const meter = el("rect", { x: MX + 3, y: MY + MH - 3, width: 30, height: 0, rx: 2, fill: "var(--matrix)" }, mech);
-  const meterText = el("text", { x: MX + 46, y: MY + MH - 4, "font-size": 13, fill: "var(--ink)" }, mech);
-
-  let mode = "math", mechTimer = 0;
-  const sleep = (ms) => new Promise((res) => { mechTimer = setTimeout(res, reduce ? 0 : ms); });
-  let runId = 0;
-
-  function resetMech() {
-    clearTimeout(mechTimer);
-    tiles.forEach((t) => { t.node.setAttribute("fill", "var(--paper)"); t.node.setAttribute("stroke", "var(--rule)"); });
-    scal.flat().forEach((s) => s.setAttribute("fill", "var(--paper)"));
-    outs.forEach((s) => s.setAttribute("fill", "var(--paper)"));
-    colOuts.forEach((s) => s.setAttribute("fill", "var(--paper)"));
-    chipTile.setAttribute("opacity", 0);
-    setMeter(0, "");
-  }
-  function setMeter(frac, text, color) {
-    const h = (MH - 6) * frac;
-    meter.setAttribute("height", h);
-    meter.setAttribute("y", MY + MH - 3 - h);
-    meter.setAttribute("fill", color || "var(--matrix)");
-    meterText.setAttribute("y", Math.max(MY + 12, MY + MH - 3 - h + 4));
-    meterText.textContent = text;
-  }
-
-  async function runMath(id) {
-    stepText.textContent = "Forward: PyTorch computes every tile of the attention matrix and keeps the whole matrix in GPU memory.";
-    for (let i = 0; i < tiles.length; i += 1) {
-      if (id !== runId) return;
-      tiles[i].node.setAttribute("fill", "var(--matrix)");
-      tiles[i].node.setAttribute("stroke", "var(--matrix)");
-      setMeter(0.33 * (i + 1) / tiles.length, "N × N matrix");
-      await sleep(45);
-    }
-    await sleep(500);
-    if (id !== runId) return;
-    stepText.textContent = "Backward, then backward over backward: autograd adds N × N derivatives of that matrix, and keeps all of them for the second backward.";
-    for (let k = 1; k <= 20; k += 1) {
-      if (id !== runId) return;
-      setMeter(0.33 + 0.64 * k / 20, "Several N × N tensors");
-      await sleep(40);
-    }
-    stepText.textContent = "Memory grows with N². Doubling the sequence length roughly quadruples it, which is why the 80 GB GPU runs out at N = 8,192.";
-  }
-
-  async function runBob(id) {
-    for (const pass of [1, 2]) {
-      stepText.textContent = pass === 1
-        ? "Pass 1 sweeps each row of tiles in on-chip memory and sums it into two numbers, α and E, writing the Q and dO gradients for that row. Tiles are dropped after use."
-        : "Pass 2 sweeps each column, rebuilds the tiles once more, and uses each row’s α and E to write the K and V gradients.";
-      for (let a = 0; a < B; a += 1) {
-        const span = pass === 1 ? a + 1 : B - a;
-        for (let s = 0; s < span; s += 1) {
-          if (id !== runId) return;
-          const [r, c] = pass === 1 ? [a, s] : [a + s, a];
-          const t = tiles.find((x) => x.r === r && x.c === c).node;
-          t.setAttribute("fill", "var(--flashbob)");
-          t.setAttribute("stroke", "var(--flashbob)");
-          chipTile.setAttribute("opacity", 1);
-          await sleep(60);
-          t.setAttribute("fill", "var(--paper)");
-          t.setAttribute("stroke", "var(--rule)");
-          chipTile.setAttribute("opacity", 0.35);
-        }
-        if (pass === 1) {
-          scal[a].forEach((s) => s.setAttribute("fill", "var(--flashbob)"));
-          outs[a].setAttribute("fill", "var(--flashbob)");
-        } else colOuts[a].setAttribute("fill", "var(--flashbob)");
-        setMeter(0.04, "2 numbers per row", "var(--flashbob)");
-      }
-      await sleep(400);
-    }
-    chipTile.setAttribute("opacity", 0);
-    stepText.textContent = "Nothing of size N × N is ever stored, so memory grows linearly with N: 4,428 MiB at N = 32,768 on the A100.";
-  }
-
-  async function playMech() {
-    runId += 1;
-    const id = runId;
-    resetMech();
-    if (mode === "math") await runMath(id); else await runBob(id);
-  }
-  document.querySelectorAll(".seg-btn").forEach((b) => b.addEventListener("click", () => {
-    mode = b.dataset.mode;
-    document.querySelectorAll(".seg-btn").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    playMech();
-  }));
-  document.getElementById("mech-play").addEventListener("click", playMech);
 
   // ------------------------------------------------------- charts
   const W = 832, H = 400, L = 64, R = 132, TOP = 28, BOT = 52;
