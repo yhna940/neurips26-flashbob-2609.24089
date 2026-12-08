@@ -22,6 +22,10 @@ On one A100 80GB (SXM4), with the authors' released code:
 
 An illustrated walk-through of the method and these results is in [`explainer/`](explainer/) (open `explainer/index.html`).
 
+## Takeaway
+
+<!-- To be written by the author (yhna940), not by the agent. -->
+
 ## Claim
 
 On one A100 80GB, with batch 4, 12 heads, head dim 64, a causal mask, and BF16 inputs, FlashBoB computes the exact attention double backward faster than PyTorch math and the GradMem HVP kernels at every length. Math runs out of memory at N=8,192, both HVP kernels at N=16,384, and FlashBoB still runs at N=262,144 (Table 1; Appendix K Table 10).

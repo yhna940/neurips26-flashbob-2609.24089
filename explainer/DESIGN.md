@@ -68,3 +68,13 @@ Limits and credits
 ## Notes for the FuseLSE page
 
 Reuse the layout, type, and plate/ink/graphite. Give FuseLSE its own hero metaphor: HBM reads by a nine-kernel chain versus one pass. Use its own accent pair so the two pages are siblings, not copies.
+
+## Revision, 2026-12-08: interaction, math, and layout
+
+- The Manim clips lost the browser's controls, which covered the captions burned into the bottom of each video; a click on the video, or the button under it, plays or pauses.
+- Formulas are typeset with a local copy of KaTeX (`vendor/katex/`), so the page still loads nothing but fonts from the network.
+- A verdict strip under the hero gives the verdict and its key numbers before the explanation starts.
+- On wide screens a figure keeps the 52rem chart width and puts its caption in the column beside it, instead of leaving the right third of the page empty.
+- The hero opens at N = 4,096 instead of animating from N = 256, where both squares are nearly empty; "Grow N from 256" plays the sweep.
+- A stepper walks the two passes one program at a time, following `_row_pass_kernel` and `_col_pass_kernel` in `square.py`: the row pass writes α, E, and D at the end of each row, and the column pass reads them back. The prose now says the row pass also stores D.
+- A small chart compares the paper's SDPA math reference with the released benchmark's hand-written BF16 one, by time or memory.

@@ -130,19 +130,60 @@
   }
   range.addEventListener("input", () => { stopTour(); setHero(Number(range.value), true); });
   document.getElementById("replay").addEventListener("click", playTour);
-  if (reduce) setHero(lengths.indexOf(4096), false);
-  else playTour();
+  // Open at N = 4,096, the last length where PyTorch math still fits, so the
+  // contrast is visible before anything moves; the button grows N from 256.
+  setHero(lengths.indexOf(4096), false);
 
   // ------------------------------------------------------------ videos
-  // The Manim clips play only while on screen, and never on their own for
-  // readers who ask for reduced motion (the controls still work).
-  const clips = document.querySelectorAll("video.clip");
-  if (!reduce && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause();
-    }), { threshold: 0.5 });
-    clips.forEach((v) => io.observe(v));
-  }
+  // The Manim clips have their own captions burned in at the bottom, which the
+  // browser's controls would cover, so the controls are replaced by a click to
+  // play or pause and a small button in the corner. Clips play only while on
+  // screen, and never on their own for readers who ask for reduced motion.
+  document.querySelectorAll("video.clip").forEach((v) => {
+    v.removeAttribute("controls");
+    const wrap = document.createElement("div");
+    wrap.className = "clip-wrap";
+    v.parentNode.insertBefore(wrap, v);
+    wrap.appendChild(v);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "clip-btn";
+    wrap.appendChild(btn);
+    const sync = () => {
+      const playing = !v.paused;
+      btn.textContent = playing ? "Pause" : "Play";
+      btn.setAttribute("aria-label", (playing ? "Pause" : "Play") + " the animation");
+      wrap.classList.toggle("is-paused", !playing);
+    };
+    const toggle = () => {
+      if (v.paused) { v.dataset.user = "play"; v.play().catch(() => {}); }
+      else { v.dataset.user = "pause"; v.pause(); }
+    };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); toggle(); });
+    v.addEventListener("click", toggle);
+    v.addEventListener("play", sync);
+    v.addEventListener("pause", sync);
+    sync();
+    if (!reduce && "IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { if (v.dataset.user !== "pause") v.play().catch(() => {}); }
+        else v.pause();
+      }), { threshold: 0.5 }).observe(v);
+    }
+  });
+
+  // Side captions span exactly the rows their figure uses (see style.css).
+  document.querySelectorAll("figure.wide, figure.hero").forEach((f) => f.style.setProperty("--rows", f.children.length - 1));
+
+  // Math: KaTeX renders \( \) and \[ \] once its deferred scripts have run.
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.renderMathInElement) {
+      window.renderMathInElement(document.body, {
+        delimiters: [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }],
+        throwOnError: false,
+      });
+    }
+  });
 
   // ------------------------------------------------------- charts
   const W = 832, H = 400, L = 64, R = 132, TOP = 28, BOT = 52;
@@ -221,7 +262,7 @@
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Measured latency divided by published latency, per method and length" });
     document.getElementById("ratio-plot").appendChild(svg);
     const y = logY(0.3, 2);
-    el("rect", { x: L, width: W - L - R, y: y(1.2), height: y(0.8) - y(1.2), fill: "#DCE2E8" }, svg);
+    el("rect", { x: L, width: W - L - R, y: y(1.2), height: y(0.8) - y(1.2), fill: "var(--paper)" }, svg);
     frame(svg, [0.4, 0.6, 0.8, 1, 1.2, 1.6], y, (v) => v.toFixed(1) + "×", "measured ÷ paper");
     el("line", { x1: L, x2: W - R, y1: y(1), y2: y(1), stroke: "var(--ink)", "stroke-width": 1 }, svg);
     el("text", { x: W - R + 18, y: y(1.0) + 4, "font-size": 13, fill: "var(--ink)" }, svg).textContent = "Three baselines";
@@ -246,5 +287,174 @@
     const fmt = (v, st) => (st === "oom" || st === "OOM" ? "out of memory" : v == null ? "—" : v.toLocaleString("en-US", { maximumFractionDigits: 2 }));
     const rows = D.cells.map((c) => `<tr><td>${fmtInt(c.n)}</td><td>${label(c.method)}</td><td>${fmt(c.paperMs, c.paperStatus)}</td><td>${fmt(c.ms, c.status)}</td><td>${fmt(c.paperMib, c.paperStatus)}</td><td>${fmt(c.mib, c.status)}</td></tr>`).join("");
     t.innerHTML = head + "<tbody>" + rows + "</tbody>";
+  })();
+
+  // ------------------------------------------------------------ verdict strip
+  (function strip() {
+    document.getElementById("vs-word").textContent = D.verdict;
+    const ok = (m) => D.cells.filter((c) => c.method === m && c.status === "ok" && c.paperMs);
+    const bobRatios = ok("bob").filter((c) => c.n >= 2048).map((c) => c.ms / c.paperMs);
+    const base = ["math-sdpa", "hvp-m", "hvp-s"].flatMap(ok).filter((c) => c.n >= 1024).map((c) => Math.abs(c.ms / c.paperMs - 1));
+    const longest = D.cells.filter((c) => c.method === "bob" && c.status === "ok").sort((a, b) => b.n - a.n)[0];
+    const pct = (v) => Math.round(v * 100) + "%";
+    const stats = [
+      ["FlashBoB’s time, N ≥ 2,048", `${pct(Math.min(...bobRatios))}–${pct(Math.max(...bobRatios))}`, "of the paper’s"],
+      ["Three baselines, N ≥ 1,024", `within ${Math.ceil(Math.max(...base) * 100)}%`, "of the paper’s time"],
+      ["Longest FlashBoB run", `N = ${fmtInt(longest.n)}`, `${fmtMem(longest.mib)}; others stop by 8,192`],
+      ["Why not verified", "faster", "than published, beyond the ±20% band"],
+    ];
+    document.getElementById("vs-stats").innerHTML = stats.map(([k, v, n]) =>
+      `<div><dt>${k}</dt><dd>${v}</dd><dd class="vs-note">${n}</dd></div>`).join("");
+  })();
+
+  // ------------------------------------------------------------ two-pass stepper
+  (function stepper() {
+    const NB = 8, CELL = 34, GX = 92, GY = 58;
+    const W = 832, H = 430;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Causal tile grid showing FlashBoB's row pass and column pass, one program at a time" });
+    document.getElementById("step-plot").appendChild(svg);
+    const steps = [{ kind: "start" }];
+    for (let r = 0; r < NB; r += 1) steps.push({ kind: "row", i: r });
+    for (let c = 0; c < NB; c += 1) steps.push({ kind: "col", i: c });
+    steps.push({ kind: "end" });
+    let at = 0, timer = 0;
+    const T = (x, y, s, a = {}) => { const t = el("text", { x, y, "font-size": 13, ...a }, svg); t.textContent = s; return t; };
+    const chipX = GX + NB * CELL + 18;
+    function draw() {
+      svg.textContent = "";
+      const st = steps[at];
+      const rowsDone = st.kind === "row" ? st.i : st.kind === "start" ? 0 : NB;
+      const colsDone = st.kind === "col" ? st.i : st.kind === "end" ? NB : 0;
+      T(GX + (NB * CELL) / 2, GY - 30, "key blocks", { "text-anchor": "middle" });
+      const qb = T(GX - 16, GY + (NB * CELL) / 2, "query blocks", { "text-anchor": "middle" });
+      qb.setAttribute("transform", `rotate(-90 ${GX - 16} ${GY + (NB * CELL) / 2})`);
+      T(chipX, GY - 10, "α E D", { "font-size": 12 });
+      T(chipX + 62, GY - 10, "Q, dO grads", { "font-size": 12 });
+      T(GX - 8, GY + NB * CELL + 30, "K, V", { "text-anchor": "end", "font-size": 12 });
+      T(GX - 8, GY + NB * CELL + 44, "grads", { "text-anchor": "end", "font-size": 12 });
+      let order = 0;
+      for (let i = 0; i < NB; i += 1) {
+        for (let j = 0; j <= i; j += 1) {
+          const live = (st.kind === "row" && st.i === i) || (st.kind === "col" && st.i === j);
+          const r = el("rect", { x: GX + j * CELL + 2, y: GY + i * CELL + 2, width: CELL - 4, height: CELL - 4, rx: 3,
+            fill: live ? "var(--flashbob)" : "none", stroke: live ? "var(--flashbob)" : "var(--rule)", "stroke-width": 1.5 }, svg);
+          if (live && !reduce) { r.style.animation = "tileOn 0.35s ease both"; r.style.animationDelay = `${order * 70}ms`; order += 1; }
+        }
+        // per-row results of pass 1
+        const done = i < rowsDone || (st.kind === "row" && st.i === i);
+        const readBack = st.kind === "col" && i >= st.i;
+        for (let k = 0; k < 3; k += 1) {
+          const c = el("rect", { x: chipX + k * 15, y: GY + i * CELL + 10, width: 12, height: 14, rx: 2,
+            fill: done ? "var(--flashbob)" : "none", stroke: readBack ? "var(--ink)" : done ? "var(--flashbob)" : "var(--rule)", "stroke-width": readBack ? 2 : 1 }, svg);
+          if (st.kind === "row" && st.i === i && !reduce) { c.style.animation = "tileOn 0.35s ease both"; c.style.animationDelay = `${(i + 1) * 70}ms`; }
+        }
+        el("rect", { x: chipX + 62, y: GY + i * CELL + 10, width: 40, height: 14, rx: 2,
+          fill: done ? "var(--flashbob)" : "none", stroke: done ? "var(--flashbob)" : "var(--rule)" }, svg);
+      }
+      for (let j = 0; j < NB; j += 1) {
+        const done = j < colsDone || (st.kind === "col" && st.i === j);
+        el("rect", { x: GX + j * CELL + 5, y: GY + NB * CELL + 20, width: CELL - 10, height: 22, rx: 2,
+          fill: done ? "var(--flashbob)" : "none", stroke: done ? "var(--flashbob)" : "var(--rule)" }, svg);
+      }
+      // What is in GPU memory now.
+      const PX = 560;
+      T(PX, GY - 10, "Kept in GPU memory now", { "font-size": 14, fill: "var(--ink)", "font-weight": 600 });
+      const rowsStored = st.kind === "row" ? st.i + 1 : st.kind === "start" ? 0 : NB;
+      const lines = [
+        ["Attention tiles (N × N)", "0 of 36"],
+        ["α, E, D per row", `${rowsStored} of ${NB} rows`],
+        ["Q and dO gradients (outputs)", `${rowsStored} of ${NB} rows`],
+        ["K and V gradients (outputs)", `${st.kind === "col" ? st.i + 1 : st.kind === "end" ? NB : 0} of ${NB} columns`],
+      ];
+      lines.forEach(([k, v], n) => {
+        T(PX, GY + 24 + n * 46, k, { "font-size": 13 });
+        T(PX, GY + 44 + n * 46, v, { "font-size": 16, fill: "var(--ink)", "font-weight": 600 });
+      });
+      T(PX, GY + 24 + 4 * 46 + 8, "PyTorch math would keep all 36 tiles,", { "font-size": 13 });
+      T(PX, GY + 24 + 4 * 46 + 26, "and several N × N derivatives of them.", { "font-size": 13 });
+      const label = {
+        start: "Before pass 1",
+        row: `Pass 1, query block ${st.i + 1} of ${NB}`,
+        col: `Pass 2, key block ${st.i + 1} of ${NB}`,
+        end: "Done",
+      }[st.kind];
+      document.getElementById("step-label").textContent = `${label} (step ${at + 1} of ${steps.length})`;
+      document.getElementById("step-note").textContent = {
+        start: "Nothing of size N × N exists yet, and nothing will: every tile is rebuilt on chip when a program needs it.",
+        row: `One program walks across row ${st.i + 1}, rebuilding its ${st.i + 1} tile${st.i ? "s" : ""} one at a time and summing α and E as it goes. At the end of the row it writes α, E, and D, and finishes the row’s gradients for Q and dO.`,
+        col: `One program walks down column ${st.i + 1}, rebuilding its ${NB - st.i} tile${NB - st.i > 1 ? "s" : ""} again. For each row it reads back that row’s α, E, and D (outlined), which is all it needs to finish this column’s gradients for K and V.`,
+        end: "Every output is written, and the only extra memory was three numbers per row. Rebuilding each tile twice costs compute, not memory.",
+      }[st.kind];
+      document.getElementById("step-back").disabled = at === 0;
+      document.getElementById("step-next").disabled = at === steps.length - 1;
+    }
+    const stop = () => { clearInterval(timer); timer = 0; document.getElementById("step-play").textContent = "Play"; };
+    document.getElementById("step-back").addEventListener("click", () => { stop(); at = Math.max(0, at - 1); draw(); });
+    document.getElementById("step-next").addEventListener("click", () => { stop(); at = Math.min(steps.length - 1, at + 1); draw(); });
+    document.getElementById("step-play").addEventListener("click", (e) => {
+      if (timer) { stop(); return; }
+      if (at === steps.length - 1) at = 0;
+      e.target.textContent = "Pause";
+      timer = setInterval(() => {
+        at += 1; draw();
+        if (at === steps.length - 1) stop();
+      }, 1300);
+    });
+    draw();
+  })();
+
+  // ------------------------------------------------------------ two math references
+  (function maths() {
+    const B = D.mathBf16 || [];
+    if (!B.length) return;
+    const seg = document.getElementById("math-seg");
+    document.getElementById("math-legend").innerHTML =
+      `<li><span class="key line" style="--c: var(--matrix)"></span>PyTorch SDPA, math backend (the paper’s column)</li>` +
+      `<li><span class="key line dashed" style="--c: var(--matrix)"></span>Hand-written BF16 math (released benchmark)</li>`;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Time or memory of the two math references against sequence length" });
+    document.getElementById("math-plot").appendChild(svg);
+    const sdpa = lengths.map((n) => cell(n, "math-sdpa")).filter(Boolean);
+    function draw(measure) {
+      svg.textContent = "";
+      const key = measure === "time" ? "ms" : "mib", pkey = measure === "time" ? "paperMs" : "paperMib";
+      const y = measure === "time" ? logY(0.5, 2000, 40) : logY(50, 200000, 40);
+      const ticks = measure === "time" ? [1, 10, 100, 1000] : [100, 1000, 10000, 100000];
+      frame(svg, ticks, y, (v) => fmtInt(v), measure === "time" ? "Time per step, ms" : "Peak memory, MiB");
+      if (measure === "mem") {
+        el("line", { x1: L, x2: W - R, y1: y(D.deviceMib), y2: y(D.deviceMib), stroke: "var(--ink)", "stroke-dasharray": "4 4", opacity: 0.6 }, svg);
+        el("text", { x: W - R + 10, y: y(D.deviceMib) + 4, "font-size": 13, fill: "var(--ink)" }, svg).textContent = "80 GB";
+      }
+      const series = [
+        { pts: sdpa, dash: null, name: "SDPA math" },
+        { pts: B, dash: "6 5", name: "BF16 math" },
+      ];
+      series.forEach((sr) => {
+        const ok = sr.pts.filter((c) => c.status === "ok");
+        el("polyline", { points: ok.map((c) => `${xPos(c.n)},${y(c[key])}`).join(" "), fill: "none", stroke: "var(--matrix)", "stroke-width": 2, ...(sr.dash ? { "stroke-dasharray": sr.dash } : {}) }, svg);
+        ok.forEach((c) => {
+          if (c[pkey]) el("circle", { cx: xPos(c.n), cy: y(c[pkey]), r: 5, fill: "none", stroke: "var(--ink)", "stroke-width": 1.5 }, svg);
+          el("circle", { cx: xPos(c.n), cy: y(c[key]), r: 4.5, fill: sr.dash ? "var(--plate)" : "var(--matrix)", stroke: "var(--matrix)", "stroke-width": 2 }, svg);
+          const v = measure === "time" ? fmtMs(c.ms) : fmtMem(c.mib);
+          const pv = c[pkey] ? `; paper ${measure === "time" ? fmtMs(c[pkey]) : fmtMem(c[pkey])}` : "";
+          hit(svg, xPos(c.n), y(c[key]), `<strong>${sr.name}, N = ${fmtInt(c.n)}</strong><br>${v}${pv}`);
+        });
+        const last = ok[ok.length - 1];
+        el("text", { x: xPos(last.n) + 10, y: y(last[key]) + (sr.dash ? 16 : -8), "font-size": 13, fill: "var(--ink)" }, svg).textContent = sr.name;
+        const oom = sr.pts.find((c) => c.status === "oom");
+        if (oom) {
+          const cx = xPos(oom.n), cy = 52;
+          el("path", { d: `M${cx - 5} ${cy - 5}L${cx + 5} ${cy + 5}M${cx + 5} ${cy - 5}L${cx - 5} ${cy + 5}`, stroke: "var(--matrix)", "stroke-width": 2.5, "stroke-linecap": "round" }, svg);
+          el("text", { x: cx + 10, y: cy + 4, "font-size": 12 }, svg).textContent = `${sr.name} out of memory`;
+        }
+      });
+    }
+    [["time", "Time"], ["mem", "Memory"]].forEach(([k, name], i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn"; b.textContent = name;
+      b.setAttribute("role", "radio"); b.setAttribute("aria-checked", i === 0 ? "true" : "false");
+      b.addEventListener("click", () => { seg.querySelectorAll("button").forEach((o) => o.setAttribute("aria-checked", o === b ? "true" : "false")); draw(k); });
+      seg.appendChild(b);
+    });
+    draw("time");
   })();
 })();

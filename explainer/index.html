@@ -8,7 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="style.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/auto-render.min.js"></script>
 <script src="data.js"></script>
 </head>
 <body>
@@ -31,7 +34,7 @@
   <figure class="hero" aria-labelledby="hero-cap">
     <div class="hero-panels">
       <div class="panel" data-method="math-sdpa">
-        <svg viewBox="-3 -36 140 140" role="img" aria-label="Peak memory of PyTorch math SDPA drawn to scale inside 80 GB">
+        <svg viewBox="-3 -8 106 110" role="img" aria-label="Peak memory of PyTorch math SDPA drawn to scale inside 80 GB">
           <defs>
             <pattern id="nxn" width="4" height="4" patternUnits="userSpaceOnUse">
               <rect width="4" height="4" fill="var(--matrix)"/>
@@ -51,7 +54,7 @@
         </dl>
       </div>
       <div class="panel" data-method="bob">
-        <svg viewBox="-3 -36 140 140" role="img" aria-label="Peak memory of FlashBoB drawn to scale inside 80 GB">
+        <svg viewBox="-3 -8 106 110" role="img" aria-label="Peak memory of FlashBoB drawn to scale inside 80 GB">
           <rect class="fill" x="0" y="100" width="0" height="0" fill="var(--flashbob)"/>
           <rect class="box" x="0" y="0" width="100" height="100"/>
           <text class="box-label" x="2" y="-3">A100 memory, 81,920 MiB</text>
@@ -64,18 +67,23 @@
       </div>
     </div>
     <div class="scrub">
-      <button type="button" class="btn" id="replay">Replay</button>
+      <button type="button" class="btn" id="replay">Grow N from 256</button>
       <label for="n-range">Sequence length <output id="n-out">—</output></label>
       <input id="n-range" type="range" min="0" max="7" step="1" value="0">
     </div>
-    <figcaption id="hero-cap">Each square’s area is the measured peak GPU memory for one second-order attention step, as a share of the A100’s 80 GB (batch 4, 12 heads, head dim 64, causal, BF16). PyTorch’s reference keeps N&thinsp;×&thinsp;N tensors, so its memory roughly quadruples each time N doubles. At N&thinsp;=&thinsp;8,192 it runs out of memory; the dashed outline is the size it would need, extrapolated from the 2,048 to 4,096 growth.</figcaption>
+    <figcaption id="hero-cap">Drag to change the sequence length. Each square’s area is the measured peak GPU memory for one second-order attention step, as a share of the A100’s 80 GB (batch 4, 12 heads, head dim 64, causal, BF16). PyTorch’s reference keeps N&thinsp;×&thinsp;N tensors, so its memory roughly quadruples each time N doubles. At N&thinsp;=&thinsp;8,192 it runs out of memory; the dashed outline is the size it would need, extrapolated from the 2,048 to 4,096 growth.</figcaption>
   </figure>
+
+  <aside class="verdict-strip" aria-label="Verdict in brief">
+    <p class="vs-word">Verdict: <a href="#verdict" id="vs-word">inconclusive</a></p>
+    <dl id="vs-stats"></dl>
+  </aside>
 
   <section class="prose" aria-labelledby="why">
     <h2 id="why">Why the second backward is hard</h2>
     <p>Training a transformer needs the gradient of the loss, which one backward pass gives you. A growing set of methods also needs to differentiate <em>through</em> that backward pass: second-order optimizers, meta-learning, test-time training, and gradient-based memory. In PyTorch that is a second call to <code>torch.autograd.grad</code> on gradients built with <code>create_graph=True</code>.</p>
     <ol class="chain">
-      <li><strong>Forward</strong> computes attention: softmax(QK<sup>⊤</sup>)V.</li>
+      <li><strong>Forward</strong> computes attention: \(\operatorname{softmax}(QK^\top)V\).</li>
       <li><strong>Backward</strong> computes dQ, dK, dV.</li>
       <li><strong>Backward over backward</strong> differentiates dQ, dK, dV again, to get the second-order terms.</li>
     </ol>
@@ -85,15 +93,15 @@
   <section class="prose" aria-labelledby="how">
     <h2 id="how">How FlashBoB avoids it</h2>
     <p>The trick starts in the first backward. Write P for the attention matrix after softmax and dP for the gradient that reaches it. The gradient through softmax, entry by entry, is</p>
-    <p class="eq">dS<sub>ij</sub> = P<sub>ij</sub> (dP<sub>ij</sub> − D<sub>i</sub>),&ensp; where&ensp; D<sub>i</sub> = Σ<sub>j</sub> P<sub>ij</sub> dP<sub>ij</sub>.</p>
-    <p>Softmax ties every entry of a row to every other, but only through that one sum, D<sub>i</sub>. Everything else in the formula uses entry (i, j) alone, and a tile can rebuild that entry from Q, K, V, and dO. So FlashAttention computes D<sub>i</sub> first, one number per row, then rebuilds P tile by tile and never stores it.</p>
+    <p class="eq">\[dS_{ij} = P_{ij}\,(dP_{ij} - D_i),\]\[D_i = \sum_j P_{ij}\, dP_{ij}.\]</p>
+    <p>Softmax ties every entry of a row to every other, but only through that one sum, \(D_i\). Everything else in the formula uses entry (i, j) alone, and a tile can rebuild that entry from Q, K, V, and dO. So FlashAttention computes \(D_i\) first, one number per row, then rebuilds P tile by tile and never stores it.</p>
     <p>The second backward runs back through the same formula. It receives a gradient for dS, which we call F; it comes from the incoming gradients for dQ and dK. Going back, the entries of a row meet in exactly two sums:</p>
     <ul class="terms">
-      <li><span class="eq-inline">α<sub>i</sub> = Σ<sub>j</sub> P<sub>ij</sub> F<sub>ij</sub></span> is, up to sign, the gradient that flows back into D<sub>i</sub>. Because D<sub>i</sub> was one sum over the row, this gradient is one number for the whole row: every entry gets the same correction, −α<sub>i</sub> dP<sub>ij</sub>.</li>
-      <li><span class="eq-inline">E<sub>i</sub> = Σ<sub>j</sub> P<sub>ij</sub> <span class="over">P</span><sub>ij</sub></span> comes from going back through the softmax itself. If <span class="over">P</span> is the gradient that reaches P, the gradient for the scores is P<sub>ij</sub> (<span class="over">P</span><sub>ij</sub> − E<sub>i</sub>), the same shape as dS above.</li>
+      <li>\(\alpha_i = \sum_j P_{ij} F_{ij}\) is, up to sign, the gradient that flows back into \(D_i\). Because \(D_i\) was one sum over the row, this gradient is one number for the whole row: every entry gets the same correction, \(-\alpha_i\, dP_{ij}\).</li>
+      <li>\(E_i = \sum_j P_{ij} \bar P_{ij}\) comes from going back through the softmax itself. If \(\bar P\) is the gradient that reaches P, the gradient for the scores is \(P_{ij}(\bar P_{ij} - E_i)\), the same shape as dS above.</li>
     </ul>
-    <p>Every other term is local to one entry. So once a row’s α<sub>i</sub> and E<sub>i</sub> are known, any tile’s share of the outputs can be computed from that tile alone. That is the affine structure the paper builds on: within a row, each entry’s gradient is a local value shifted by a per-row constant. In the authors’ code the two numbers are the arrays <code>alpha</code> and <code>E</code>.</p>
-    <p>The two passes follow from this. Pass 1 sweeps across each row of tiles and sums up α<sub>i</sub> and E<sub>i</sub>, writing the row-side outputs (the gradients for Q and dO) along the way. Pass 2 sweeps down each column, rebuilds the tiles once more, and uses α and E to finish the column-side outputs (the gradients for K and V). Between the passes FlashBoB keeps 2N numbers per head instead of N&thinsp;×&thinsp;N.</p>
+    <p>Every other term is local to one entry. So once a row’s \(\alpha_i\) and \(E_i\) are known, any tile’s share of the outputs can be computed from that tile alone. That is the affine structure the paper builds on: within a row, each entry’s gradient is a local value shifted by a per-row constant. In the authors’ code the two numbers are the arrays <code>alpha</code> and <code>E</code>.</p>
+    <p>The two passes follow from this. Pass 1 sweeps across each row of tiles and sums up \(\alpha_i\) and \(E_i\), writing the row-side outputs (the gradients for Q and dO) at the end of the row. Pass 2 sweeps down each column, rebuilds the tiles once more, and uses α and E to finish the column-side outputs (the gradients for K and V). Between the passes FlashBoB keeps 2N new numbers per head, α and E, next to the per-row values FlashAttention already keeps (the row pass also writes out D for pass 2), instead of N&thinsp;×&thinsp;N.</p>
   </section>
 
   <figure class="video wide" aria-labelledby="two-cap">
@@ -104,6 +112,18 @@
   <figure class="video wide" aria-labelledby="mech-cap">
     <video class="clip" src="media/Mech.mp4" poster="media/Mech.png" muted loop playsinline controls preload="metadata" aria-describedby="mech-cap"></video>
     <figcaption id="mech-cap">The causal N&thinsp;×&thinsp;N attention matrix split into tiles; rows are query blocks, columns are key blocks. PyTorch math builds every tile and keeps it. FlashBoB rebuilds one tile at a time on chip: pass 1 sweeps each row into α and E and the Q and dO gradients, pass 2 sweeps each column into the K and V gradients (<code>row_pass_body</code> and <code>col_pass_body</code> in the authors’ <code>kernels/common.py</code>). The bar on the right is what stays in memory.</figcaption>
+  </figure>
+
+  <figure class="wide stepper" aria-labelledby="step-cap">
+    <div class="step-controls">
+      <button type="button" class="btn" id="step-back">Back</button>
+      <button type="button" class="btn" id="step-next">Next</button>
+      <button type="button" class="btn" id="step-play">Play</button>
+      <p class="step-label" id="step-label" aria-live="polite"></p>
+    </div>
+    <div class="plot" id="step-plot"></div>
+    <p class="step-note" id="step-note" aria-live="polite"></p>
+    <figcaption id="step-cap">Step through the two passes yourself. Eight query blocks and eight key blocks of a causal head; each square is one tile, rebuilt on chip from Q, K, V, and dO and dropped when the program moves on. In the kernel every row (pass 1) and every column (pass 2) is its own program and they run in parallel; here they go one at a time. Pass 1 writes α, E, and D for each row (<code>_row_pass_kernel</code> in <code>square.py</code>); pass 2 reads them back for every row it visits (<code>_col_pass_kernel</code>).</figcaption>
   </figure>
 
   <section class="prose" aria-labelledby="found">
@@ -132,6 +152,16 @@
     <h2 id="verdict">Verdict: <span id="verdict-word">inconclusive</span></h2>
     <p>Our rule, written before any A100 measurement, calls a result verified only if every published cell lands within 20% of latency and 15% of memory. FlashBoB lands far outside, on the good side, so the published numbers are not reproduced, and the claim is not falsified either. Running FlashBoB under the paper’s PyTorch 2.11 and Triton 3.6, back to back with our stack on the same A100, gave identical memory and times within 3%, so the software version does not explain it. The authors released their code as a single commit, so the version behind Table 10 cannot be compared.</p>
     <p>One more finding for anyone re-running it: the released benchmark’s <code>math</code> baseline is a hand-written BF16 version, about 2.5× faster than the paper’s PyTorch SDPA reference and able to fit at N&thinsp;=&thinsp;8,192. Only the SDPA reference reproduces the paper’s column.</p>
+  </section>
+
+  <figure class="chart wide" aria-labelledby="math-cap">
+    <div class="seg" role="radiogroup" aria-label="Measure" id="math-seg"></div>
+    <ul class="legend" id="math-legend"></ul>
+    <div class="plot" id="math-plot"></div>
+    <figcaption id="math-cap">The two “math” references on our A100, log scale. Solid: PyTorch SDPA on the math backend, the paper’s column (rings are Table 10). Dashed: the hand-written BF16 reference in the released benchmark. A cross marks out of memory.</figcaption>
+  </figure>
+
+  <section class="prose numbers-after" aria-label="Every number">
     <details class="numbers">
       <summary>Show every number</summary>
       <div class="table-wrap"><table id="all-table"></table></div>
@@ -140,7 +170,7 @@
 
   <section class="prose" aria-labelledby="use">
     <h2 id="use">Use it</h2>
-    <p>The kernel is packaged for the Hugging Face <code>kernels</code> library and published as a model repository, so it loads with <code>get_local_kernel</code> after a download (the Kernel Hub, which <code>get_kernel</code> reads, needs publisher access we are waiting for). <code>sdpa_bob</code> is a drop-in for <code>F.scaled_dot_product_attention</code>; the second <code>autograd.grad</code> is where FlashBoB runs.</p>
+    <p>The kernel is packaged for the Hugging Face <code>kernels</code> library and published as a model repository, so it loads with <code>get_local_kernel</code> after a download (the Kernel Hub, which <code>get_kernel</code> reads, needs publisher access that this project does not have). <code>sdpa_bob</code> is a drop-in for <code>F.scaled_dot_product_attention</code>; the second <code>autograd.grad</code> is where FlashBoB runs.</p>
 <pre><code>from pathlib import Path
 import torch
 from huggingface_hub import snapshot_download
