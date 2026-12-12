@@ -45,11 +45,11 @@ An illustrated walk-through of the method and these results is the page this Spa
 
 ## Takeaway
 
-<!-- To be written by the author (yhna940), not by the agent. -->
+The claim holds, and then some: FlashBoB beats every baseline at every length and runs well past where they run out of memory. The verdict is "inconclusive" mostly because FlashBoB came out faster and smaller than the paper says, and I still don't know why.
 
 ## Why this concept
 
-<!-- To be written by the author (yhna940), not by the agent: why this concept was chosen for the explainer, what was confusing about it, and how the page explains it. -->
+Attention gets a lot of coverage, but its second derivative, which meta-learning and more advanced optimization methods rely on, rarely does. That gap is what drew me to FlashBoB. What confused me was why FlashAttention's memory trick doesn't simply carry over to the second backward, and what extra state it needs. The page explains why the second backward is expensive: it works through one row by hand to show that only a few numbers per row need to be kept, then shows each tile being rebuilt on chip.
 
 ## Claim
 
