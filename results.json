@@ -1,0 +1,17 @@
+{
+  "schema": "neurips26-repro/v1",
+  "claim_id": "2609.24089/table-1",
+  "metric": "FlashBoB speedup over PyTorch math (SDPA MATH backend), double backward, N=4096, d=64, A100 80GB",
+  "reported": 10.3,
+  "measured": 24.1,
+  "tolerance": "verdict rule in scripts/make_report.py: every published Table 10 cell within 20% latency and 15% peak memory, every published OOM reproduced",
+  "verdict": "inconclusive",
+  "verdict_reason": "Every baseline matches Table 10, but FlashBoB itself runs at 0.42-0.45x the published latency (N>=2048) and 0.66x the published memory (N>=8192), outside the band in the favourable direction. Nothing falsifies the claim.",
+  "entrypoint": "reproduce.sh",
+  "hardware": "1x A100-SXM4-80GB on Modal",
+  "runtime_min": 25,
+  "ran_on_modal": true,
+  "raw_results": ["results/nvidia_a100_sxm4_80gb.json", "results/nvidia_a100_80gb_pcie.json", "results/stack-ab/"],
+  "logs": "logs/",
+  "agent_trace": "https://huggingface.co/datasets/yhna/agent-trace-flashbob-repro-neurips26"
+}

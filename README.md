@@ -1,3 +1,19 @@
+---
+title: FlashBoB, reproduced
+emoji: 📐
+colorFrom: gray
+colorTo: green
+sdk: static
+app_file: explainer/index.html
+pinned: false
+license: mit
+short_description: Second derivatives through attention, reproduced on an A100
+tags:
+  - neurips-2026
+  - reproducibility
+  - modal
+---
+
 # FlashBoB reproduction (arXiv 2609.24089)
 
 Independent reproduction of **Table 1 (d=64, A100 80GB)** from
@@ -5,6 +21,11 @@ Independent reproduction of **Table 1 (d=64, A100 80GB)** from
 ([arXiv 2609.24089](https://arxiv.org/abs/2609.24089)), using the authors'
 released code ([MingruiLiu-ML-Lab/FlashBoB](https://github.com/MingruiLiu-ML-Lab/FlashBoB)
 at `9f54dac`, vendored unmodified in `third_party/FlashBoB`).
+
+- Space (explainer page + this reproduction): [yhna/flashbob-repro-neurips26](https://huggingface.co/spaces/yhna/flashbob-repro-neurips26)
+- Kernel package: [yhna/flashbob-kernel](https://huggingface.co/yhna/flashbob-kernel)
+- Agent trace: [yhna/agent-trace-flashbob-repro-neurips26](https://huggingface.co/datasets/yhna/agent-trace-flashbob-repro-neurips26)
+- Entry point: `reproduce.sh`; summary numbers: [`results.json`](results.json)
 
 ## TL;DR
 
@@ -20,11 +41,15 @@ On one A100 80GB (SXM4), with the authors' released code:
 
 ![Two log-log panels over N for PyTorch math, HVP-M, HVP-S, and FlashBoB: peak GPU memory and time per step, our measurements against the paper's values, with out-of-memory marks](explainer/results.svg)
 
-An illustrated walk-through of the method and these results is in [`explainer/`](explainer/) (open `explainer/index.html`).
+An illustrated walk-through of the method and these results is the page this Space opens on (source in [`explainer/`](explainer/)).
 
 ## Takeaway
 
 <!-- To be written by the author (yhna940), not by the agent. -->
+
+## Why this concept
+
+<!-- To be written by the author (yhna940), not by the agent: why this concept was chosen for the explainer, what was confusing about it, and how the page explains it. -->
 
 ## Claim
 

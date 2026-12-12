@@ -1,18 +1,6 @@
----
-title: FlashBoB, reproduced
-emoji: 📐
-colorFrom: gray
-colorTo: green
-sdk: static
-app_file: index.html
-pinned: false
-license: mit
-short_description: Second derivatives through attention, reproduced on an A100
----
-
 # Explainer page
 
-A static page that explains FlashBoB and shows this reproduction's A100 results. It is ready to be served as a Hugging Face static Space: upload this folder as the Space's root.
+A static page that explains FlashBoB and shows this reproduction's A100 results. The Space serves it as its app (`app_file: explainer/index.html` in the top README).
 
 | file | role |
 |---|---|
@@ -32,6 +20,4 @@ A static page that explains FlashBoB and shows this reproduction's A100 results.
 
 Open `index.html` directly in a browser to preview it; it loads no data over the network except web fonts.
 
-## Why this concept
-
-<!-- To be written by the author (yhna940), not by the agent: why this paper's idea was chosen for an explainer. -->
+The author's note on why this concept was chosen is in the top-level README, section "Why this concept".
